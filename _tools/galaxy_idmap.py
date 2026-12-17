@@ -28,7 +28,15 @@ miss = P < 0
 if miss.any():
     idx = nd.distance_transform_edt(miss, return_distances=False, return_indices=True)
     P = P[idx[0], idx[1]]
-P = nd.median_filter(P, size=5)
+# same edge smoothing as galaxy_map.py, so the click map matches the drawn borders
+def smooth_labels(L, n, sigma):
+    best = np.full(L.shape, -1.0); out = L.copy()
+    for k in range(n):
+        s = nd.gaussian_filter((L == k).astype(np.float32), sigma)
+        better = s > best
+        out[better] = k; best[better] = s[better]
+    return out
+P = smooth_labels(P, len(prov), 16)
 
 small = np.asarray(Image.fromarray((P + 1).astype(np.uint8)).resize((1200, 540), Image.NEAREST))
 rgb = np.zeros((540, 1200, 3), np.uint8); rgb[..., 0] = small

@@ -1,7 +1,12 @@
-"""Render a stylised DOMINION galaxy map from the province map. Usage: python galaxy_map.py OUT.jpg [labels.json]"""
+"""Render a stylised DOMINION galaxy map from the province map. Usage: python galaxy_map.py OUT.jpg [labels.json]
+
+Look: a spiral galaxy seen from above, a soft dim core, thin region borders,
+faint territory tints, star-system markers for every province and hyperlanes
+between neighbours. Region shapes come unchanged from the game's province map,
+so the click map (galaxy_idmap.py) stays valid."""
 import json, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
 D = r"C:/Users/kayaf/UnrealProjects/GalacticRealms/Hikaye/GalaksiVerisi/"
@@ -15,7 +20,7 @@ def root(gid):
     return gid
 
 REG = ["geo_kayra", "geo_kimeria", "geo_vasilis", "geo_hayberdia", "geo_anahrat", "geo_bitinya"]
-COL = {  # brighter, more saturated than the data colours
+COL = {
     "geo_kayra": (235, 64, 52), "geo_kimeria": (240, 170, 60), "geo_vasilis": (70, 140, 255),
     "geo_hayberdia": (60, 210, 140), "geo_anahrat": (175, 100, 255), "geo_bitinya": (120, 125, 140)}
 
@@ -25,18 +30,23 @@ key = (src[..., 0] << 16) | (src[..., 1] << 8) | src[..., 2]
 P = np.full((H, W), -1, np.int32)
 R = np.full((H, W), -1, np.int32)
 for i, p in enumerate(prov):
-    c = int(p["idColor"][1:], 16)
-    m = key == c
+    m = key == int(p["idColor"][1:], 16)
     P[m] = i
     R[m] = REG.index(root(p["geoRegion"]))
-# unmatched pixels (antialiasing): nearest labelled pixel
 miss = P < 0
 if miss.any():
     idx = nd.distance_transform_edt(miss, return_distances=False, return_indices=True)
     P = P[idx[0], idx[1]]; R = R[idx[0], idx[1]]
-# smooth jagged edges a little with a majority filter on regions
-R = nd.median_filter(R, size=5)
-P = nd.median_filter(P, size=5)
+# smooth the jagged source edges: blur each label's mask and take the strongest (a few px shift at most)
+def smooth_labels(L, n, sigma):
+    best = np.full(L.shape, -1.0); out = L.copy()
+    for k in range(n):
+        s = nd.gaussian_filter((L == k).astype(np.float32), sigma)
+        better = s > best
+        out[better] = k; best[better] = s[better]
+    return out
+P = smooth_labels(P, len(prov), 16)   # same smoothing as galaxy_idmap.py, so clicks match the drawn borders
+R = np.array([REG.index(root(p["geoRegion"])) for p in prov])[P]
 
 def noise(scale, octaves=5, seed=0):
     g = np.random.default_rng(seed)
@@ -48,91 +58,150 @@ def noise(scale, octaves=5, seed=0):
         out += up * amp; tot += amp; amp *= 0.5
     return out / tot
 
-# ---- background: deep space with faint nebula
-n1 = noise(380, 6, 1); n2 = noise(160, 5, 2)
-neb = np.clip((n1 - 0.45) * 2.2, 0, 1) ** 1.6
-img = np.zeros((H, W, 3))
-img += np.array([4, 6, 12])
-img += neb[..., None] * np.array([30, 26, 60]) + np.clip(n2 - 0.5, 0, 1)[..., None] * np.array([18, 22, 40])
+def blur(a, s):
+    return nd.gaussian_filter(a, s)
 
-# ---- galaxy disc: soft elliptical body, bright core and spiral dust lanes
 yy, xx = np.mgrid[0:H, 0:W]
-cx, cy = W * 0.5, H * 0.55
-ex = (xx - cx) / (W * 0.50); ey = (yy - cy) / (H * 0.62)
+
+# ---- deep space: near-black with a cold, faint nebula
+n1 = noise(700, 6, 1); n2 = noise(260, 5, 2)
+neb = np.clip((n1 - 0.48) * 2.4, 0, 1) ** 1.8
+img = np.zeros((H, W, 3)) + np.array([3, 4, 9])
+img += neb[..., None] * np.array([16, 18, 40]) + np.clip(n2 - 0.55, 0, 1)[..., None] * np.array([10, 14, 28])
+
+# ---- spiral galaxy seen slightly tilted: two log-spiral arms with dust lanes
+# the whole map IS the galaxy: the disc reaches the frame, arms sweep through every region
+cx, cy = W * 0.5, H * 0.52
+ex = (xx - cx) / (W * 0.60); ey = (yy - cy) / (H * 0.80)
 gr = np.sqrt(ex ** 2 + ey ** 2) + 1e-6
 th = np.arctan2(ey, ex)
-disc = np.clip(1.15 - gr, 0, 1) ** 1.3
-arms = 0.5 + 0.5 * np.cos(2 * (th - 2.6 * np.log(gr + 0.05)) + 1.6 * noise(140, 4, 9))
-dust = disc * (0.35 + 0.65 * arms) * (0.6 + 0.8 * noise(60, 5, 11))
-img += dust[..., None] * np.array([46, 40, 58])
-core = np.exp(-(gr / 0.16) ** 2)
+warp = 1.1 * (noise(300, 4, 9) - 0.5)
+phase = 2 * (th - 1.15 * np.log(gr + 0.06)) + warp
+arm = (0.5 + 0.5 * np.cos(phase)) ** 3.2
+lane = (0.5 + 0.5 * np.cos(phase - 0.6)) ** 8
+disc = np.clip(1.25 - gr, 0, 1) ** 0.9
+clump = 0.7 + 0.6 * noise(90, 5, 11)
+glow = disc * (0.10 + 0.90 * arm) * clump
+img += glow[..., None] * np.array([66, 62, 100])
+img += (disc * arm * np.clip(noise(40, 4, 12) - 0.52, 0, 1) * 2.6)[..., None] * np.array([80, 95, 150])  # blue star clouds
+img += (disc * arm * np.clip(noise(55, 4, 14) - 0.6, 0, 1) * 2.0)[..., None] * np.array([130, 60, 90])   # pink HII knots
+img *= (1 - 0.5 * lane * disc * (0.5 + noise(60, 4, 13)))[..., None]
 
-# ---- territory: colour strongest near the border, fading inward, textured by noise
+# ---- territory: barely-there tint, a little stronger along the inside of the border
 border = np.zeros((H, W), bool)
 border[:, 1:] |= R[:, 1:] != R[:, :-1]; border[1:, :] |= R[1:, :] != R[:-1, :]
 pborder = np.zeros((H, W), bool)
 pborder[:, 1:] |= P[:, 1:] != P[:, :-1]; pborder[1:, :] |= P[1:, :] != P[:-1, :]
-pborder &= ~nd.binary_dilation(border, iterations=2)
+pborder &= ~nd.binary_dilation(border, iterations=3)
 dist = nd.distance_transform_edt(~border)
-tex = 0.65 + 0.7 * noise(90, 5, 3)
 colmap = np.zeros((H, W, 3))
 for i, r in enumerate(REG):
     colmap[R == i] = COL[r]
 unclaimed = R == REG.index("geo_bitinya")
-rim = np.clip(1.4 - gr, 0.6, 1)
-alpha = (0.12 + 0.17 * np.exp(-dist / 45.0)) * tex * rim
-alpha[unclaimed] *= 0.35
-img = img * (1 - alpha[..., None]) + colmap * alpha[..., None] + colmap * (alpha[..., None] * 0.25)
-img += core[..., None] * np.array([255, 220, 175]) * 0.75 + np.exp(-(gr / 0.33) ** 2)[..., None] * np.array([80, 66, 58]) * 0.7
+tex = 0.75 + 0.5 * noise(120, 4, 3)
+alpha = (0.07 + 0.20 * np.exp(-dist / 34.0)) * tex
+alpha[unclaimed] *= 0.25
+img = img * (1 - alpha[..., None]) + colmap * alpha[..., None] * 1.1
 
-# ---- stars (drawn before borders so lines stay crisp)
-def blur(a, s):
-    return nd.gaussian_filter(a, s)
-stars = np.zeros((H, W))
-n = 9000
+# ---- core: a broad warm bulge that hides the arm roots, no tiny swirl, no spotlight
+core = np.exp(-(gr / 0.06) ** 2)
+bulge = np.exp(-(gr / 0.17) ** 2)
+img = img * (1 - 0.6 * bulge[..., None]) + bulge[..., None] * np.array([120, 100, 78]) * 0.6
+img += core[..., None] * np.array([255, 232, 190]) * 0.38
+
+# ---- stars: field stars everywhere, many more along the arms
+field = np.zeros((H, W))
+n = 22000
 ys = rng.integers(0, H, n); xs = rng.integers(0, W, n)
-stars[ys, xs] = rng.random(n) ** 3 * 1.0
-big = np.zeros((H, W))
-m = 90
-ys2 = rng.integers(0, H, m); xs2 = rng.integers(0, W, m)
-big[ys2, xs2] = 1
-halo = blur(big, 2.5) * 30 + blur(big, 0.8) * 4
-dense = (rng.random((H, W)) < 0.012 * disc + 0.002) * rng.random((H, W)) * 0.45
-st = np.clip(stars + halo + dense, 0, 1.2)
-img += st[..., None] * np.array([235, 235, 255])
+field[ys, xs] = rng.random(n) ** 4
+dens = disc * (0.15 + arm) * 0.03
+armstars = (rng.random((H, W)) < dens) * rng.random((H, W)) ** 2 * 0.7
+big = np.zeros((H, W)); m = 70
+big[rng.integers(0, H, m), rng.integers(0, W, m)] = 1
+halo = blur(big, 3.0) * 26 + blur(big, 1.0) * 5
+st = np.clip(blur(field + armstars, 0.6) * 2.2 + halo, 0, 1.2)
+tint = np.where((rng.random((H, W)) < 0.3)[..., None], np.array([255, 225, 190]), np.array([220, 232, 255]))
+img += st[..., None] * tint
 
-# ---- borders: region lines glow in their colour, province lines are faint
-bl = border.astype(float) * np.clip(1.45 - gr, 0.75, 1)
-glow_wide = blur(bl, 7) * 7.0
-glow = blur(bl, 1.7) * 2.2
-core = blur(bl, 0.6)
-bright = np.clip(colmap * 1.25 + 30, 0, 255)
-img += (glow_wide * 0.35)[..., None] * bright * 0.6
-img = img * (1 - np.clip(glow, 0, 1)[..., None] * 0.7) + np.clip(glow, 0, 1)[..., None] * bright * 0.95
-img += np.clip(core, 0, 1)[..., None] * np.array([255, 240, 210]) * 0.35
-pb = blur(pborder.astype(float), 0.8)
-img = img * (1 - pb[..., None] * 0.35) + pb[..., None] * bright * 0.35
+# ---- province lines: faint dotted hairlines
+pl = blur(pborder.astype(float), 0.9)
+img = img * (1 - pl[..., None] * 0.25) + pl[..., None] * np.clip(colmap * 0.9 + 40, 0, 255) * 0.25
+
+# ---- region borders: thin crisp line in the region colour, small glow
+bright = np.clip(colmap * 1.15 + 25, 0, 255)
+b = border.astype(float)
+halo_b = np.clip(blur(b, 6.0) * 7.0, 0, 1)
+line = np.clip(blur(b, 1.3) * 2.8, 0, 1)
+img += halo_b[..., None] * bright * 0.22
+img = img * (1 - line[..., None] * 0.85) + line[..., None] * bright * 0.85
 
 # ---- vignette and grade
-v = 1 - 0.55 * (((xx - W / 2) / (W / 1.7)) ** 2 + ((yy - H / 2) / (H / 1.3)) ** 2)
-img *= np.clip(v, 0.35, 1)[..., None]
+v = 1 - 0.5 * (((xx - W / 2) / (W / 1.6)) ** 2 + ((yy - H / 2) / (H / 1.25)) ** 2)
+img *= np.clip(v, 0.4, 1)[..., None]
 img = np.clip(img, 0, 255).astype(np.uint8)
-out = Image.fromarray(img)
+base = Image.fromarray(img)
+
+# ---- hyperlanes and star-system markers (vector layer, drawn at 2x then downscaled)
+cent = {}
+for i, p in enumerate(prov):
+    mask = P == i
+    if not mask.any():
+        continue
+    dm = nd.distance_transform_edt(np.pad(mask, 1))[1:-1, 1:-1]
+    y, x = np.unravel_index(np.argmax(dm), dm.shape)
+    cent[i] = (x, y)
+area = np.bincount(P.ravel(), minlength=len(prov))
+huge = set(np.nonzero(area > 4 * np.median(area[area > 0]))[0])  # e.g. the single-province Kayra: no lane fan
+pairs = set()
+a, b2 = P[:, 1:], P[:, :-1]
+for u, w in zip(a[a != b2], b2[a != b2]):
+    pairs.add((min(u, w), max(u, w)))
+a, b2 = P[1:, :], P[:-1, :]
+for u, w in zip(a[a != b2], b2[a != b2]):
+    pairs.add((min(u, w), max(u, w)))
+
+S = 2
+lay = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+dr = ImageDraw.Draw(lay)
+for u, w in pairs:
+    if u not in cent or w not in cent or u in huge or w in huge:
+        continue
+    (x1, y1), (x2, y2) = cent[u], cent[w]
+    same = R[y1, x1] == R[y2, x2]
+    c = COL[REG[R[y1, x1]]] if same else (175, 195, 235)
+    dr.line([(x1 * S, y1 * S), (x2 * S, y2 * S)], fill=c + (85 if same else 40,), width=2 * S)
+med = np.median(area[area > 0])
+glowpts = np.zeros((H, W))
+for i, (x, y) in cent.items():
+    c = COL[REG[R[y, x]]]
+    X, Y = x * S, y * S
+    if prov[i]["placeholder"]:
+        r = 4 * S
+        dr.ellipse([X - r, Y - r, X + r, Y + r], fill=(215, 222, 240, 170))
+        glowpts[y, x] = 0.6
+    else:
+        k = float(np.clip(np.sqrt(area[i] / med), 0.85, 1.7))   # bigger realms get bigger stars
+        r1, r2 = 15 * k * S, 5.5 * k * S
+        dr.ellipse([X - r1, Y - r1, X + r1, Y + r1], outline=c + (230,), width=int(2.5 * S))
+        dr.ellipse([X - r2, Y - r2, X + r2, Y + r2], fill=(255, 248, 232, 255))
+        glowpts[y, x] = 2.2 * k
+lay = lay.resize((W, H), Image.LANCZOS)
+mk = np.asarray(lay).astype(float)
+sysglow = np.clip(blur(glowpts, 14) * 900, 0, 1)
+basef = np.asarray(base).astype(float) + sysglow[..., None] * np.array([255, 225, 185]) * 0.30
+al = mk[..., 3:4] / 255.0
+outf = basef * (1 - al) + mk[..., :3] * al
+out = Image.fromarray(np.clip(outf, 0, 255).astype(np.uint8))
 out = out.resize((1600, 720), Image.LANCZOS)
-out.save(sys.argv[1], quality=86, optimize=True, progressive=True)
+out.save(sys.argv[1], quality=88, optimize=True, progressive=True)
 
 # province label positions (non-placeholder), in percent
 if len(sys.argv) > 2:
     labs = {}
     for i, p in enumerate(prov):
-        if p["placeholder"]:
+        if p["placeholder"] or i not in cent:
             continue
-        ys_, xs_ = np.nonzero(P == i)
-        if len(xs_) == 0:
-            continue
-        # point deepest inside the province
-        dm = nd.distance_transform_edt(np.pad(P == i, 1))[1:-1, 1:-1]
-        y, x = np.unravel_index(np.argmax(dm), dm.shape)
+        x, y = cent[i]
         labs[p["id"]] = [round(100 * x / W, 1), round(100 * y / H, 1), p["name"]]
     for i, r in enumerate(REG):
         dm = nd.distance_transform_edt(np.pad(R == i, 1))[1:-1, 1:-1]
