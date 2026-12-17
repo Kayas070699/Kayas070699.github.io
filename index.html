@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tr="/tr/">
 <head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNKHMKGT"></script>
 <script>
@@ -9,225 +9,243 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KTX Games — DOMINION: Galactic Realms, Mythkeepers, Dark Crawler</title>
-<meta name="description" content="KTX Games is an independent studio. Now developing DOMINION: Galactic Realms. Play Mythkeepers and Dark Crawler on Google Play.">
-<meta property="og:title" content="KTX Games">
-<meta property="og:description" content="Now developing DOMINION: Galactic Realms. Play Mythkeepers and Dark Crawler on Google Play.">
-<meta property="og:image" content="https://ktxgames.com/img/dominion_hero.jpg">
+<title>KTX Games — Mythkeepers, Dark Crawler and DOMINION: Galactic Realms</title>
+<meta name="description" content="KTX Games is an independent studio. Ride a dragon in Mythkeepers, command a giant warship in Dark Crawler, both free on Android and playable offline. Now developing DOMINION: Galactic Realms.">
+<meta property="og:title" content="KTX Games — worlds you can play today">
+<meta property="og:description" content="Ride a dragon in Mythkeepers or command a giant warship in Dark Crawler. Free on Android. Now developing DOMINION: Galactic Realms.">
+<meta property="og:image" content="https://ktxgames.com/img/mk_feature.jpg">
 <meta property="og:url" content="https://ktxgames.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ktxgames.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KTX Games","url":"https://ktxgames.com/","logo":"https://ktxgames.com/img/ktx_logo.png","sameAs":["https://www.youtube.com/@ktxgamesstudio","https://www.instagram.com/ktxgamesofficial/","https://www.youtube.com/@dominiongalacticrealms","https://www.instagram.com/dominion.realm/","https://www.tiktok.com/@dominion.galactic"]}</script>
-<link rel="icon" href="img/dominion_d.png">
-<style>
-  :root { --gold:#d4a64a; --gold2:#f0c56a; --bg:#0b0a0d; --panel:#15131a; --text:#ece8e1; --dim:#a39d94; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { background:var(--bg); color:var(--text); font:17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
-  a { color:var(--gold2); text-decoration:none; }
-  img { display:block; max-width:100%; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-
-  nav { position:sticky; top:0; z-index:10; background:rgba(11,10,13,.88); backdrop-filter:blur(8px); border-bottom:1px solid #222; }
-  nav .wrap { display:flex; align-items:center; gap:28px; height:60px; }
-  nav .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.08em; color:var(--text); }
-  nav .brand img { width:30px; height:30px; border-radius:6px; }
-  nav .links { margin-left:auto; display:flex; gap:22px; font-size:15px; }
-  nav .links a { color:var(--dim); } nav .links a:hover { color:var(--text); }
-
-  .hero { position:relative; text-align:center; }
-  .hero .art { position:relative; aspect-ratio:16/9; max-height:82vh; width:100%; background:#000 url(img/dominion_hero.jpg) center/cover no-repeat; }
-  .hero .art::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,10,13,0) 60%, var(--bg) 100%); }
-  .hero .wrap { position:relative; z-index:1; margin-top:-70px; padding-bottom:40px; }
-  .hero p { margin:0 auto; } .hero .btns { justify-content:center; }
-  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
-  @media (max-width:820px) { .hero .art { aspect-ratio:4/3; background-size:auto 100%; } .hero .wrap { margin-top:-30px; } }
-  .tag { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--bg); background:var(--gold); padding:5px 12px; border-radius:3px; }
-  .hero h1 { font-size:clamp(34px,6vw,64px); line-height:1.05; letter-spacing:.04em; margin:18px 0 12px; }
-  .hero h1 span { color:var(--gold); }
-  .hero p { max-width:640px; color:#d8d2c8; font-size:19px; }
-  .btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-  .btn { display:inline-block; padding:12px 22px; border-radius:6px; font-weight:700; font-size:15px; border:1px solid var(--gold); color:var(--gold2); }
-  .btn.primary { background:var(--gold); color:#16120a; }
-  .btn:hover { filter:brightness(1.12); }
-
-  section { padding:84px 0; }
-  h2 { font-size:clamp(26px,3.6vw,38px); letter-spacing:.03em; margin-bottom:10px; }
-  .lead { color:var(--dim); max-width:720px; margin-bottom:36px; }
-
-  .dom { display:grid; grid-template-columns:minmax(0,340px) 1fr; gap:48px; align-items:start; }
-  .dom img.poster { border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,.6); }
-  .dom blockquote { border-left:3px solid var(--gold); padding:4px 0 4px 20px; color:#d8d2c8; margin:8px 0 26px; }
-  .dom blockquote p + p { margin-top:12px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:8px; }
-  .card { background:var(--panel); border:1px solid #26222c; border-radius:10px; padding:20px; }
-  .card h3 { font-size:17px; margin-bottom:6px; color:var(--gold2); }
-  .card p { color:var(--dim); font-size:15px; }
-  .card .btn { margin-top:14px; padding:9px 16px; font-size:14px; }
-  .dev { margin-top:26px; background:linear-gradient(135deg,#1b1710,#15131a); border:1px solid #3a2f18; border-radius:10px; padding:22px 24px; }
-  .dev strong { color:var(--gold2); }
-
-  .game { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; padding:40px 0; border-top:1px solid #1f1c24; }
-  .game:first-of-type { border-top:0; }
-  .game .head { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
-  .game .head img { width:64px; height:64px; border-radius:14px; }
-  .game h3 { font-size:26px; }
-  .game .genre { color:var(--dim); font-size:14px; }
-  .game ul { margin:14px 0 0 20px; color:#d8d2c8; }
-  .shots { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
-  .shots img { border-radius:6px; aspect-ratio:16/9; object-fit:cover; }
-  .game .feature { border-radius:10px; }
-
-  .follow { display:flex; flex-wrap:wrap; gap:12px; }
-  footer { border-top:1px solid #1f1c24; padding:36px 0 50px; color:var(--dim); font-size:14px; }
-  footer .wrap { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; }
-
-  @media (max-width:820px) {
-    nav .links { display:none; }
-    .dom, .game { grid-template-columns:1fr; }
-    .dom img.poster { max-width:320px; }
-    section { padding:60px 0; }
-  }
-</style>
+<link rel="alternate" hreflang="en" href="https://ktxgames.com/">
+<link rel="alternate" hreflang="tr" href="https://ktxgames.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://ktxgames.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KTX Games","url":"https://ktxgames.com/","logo":"https://ktxgames.com/img/ktx_logo.png","email":"techzagros@gmail.com","sameAs":["https://www.youtube.com/@ktxgamesstudio","https://www.instagram.com/ktxgamesofficial/","https://www.youtube.com/@dominiongalacticrealms","https://www.instagram.com/dominion.realm/","https://www.tiktok.com/@dominion.galactic"]}</script>
+<link rel="icon" href="/img/ktx_logo.png">
+<link rel="preload" as="image" href="/media/mk_fire.jpg">
+<meta name="theme-color" content="#08080b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;display=swap">
+<script src="/js/site.js" defer></script>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 
-<nav>
+<nav class="site-nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/ktx_logo.png" alt="">KTX GAMES</a>
+    <a class="brand" href="/"><img src="/img/ktx_logo.png" alt="" width="32" height="32">KTX GAMES</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="links">
-      <a href="/dominion/">DOMINION</a>
       <a href="/mythkeepers/">Mythkeepers</a>
       <a href="/dark-crawler/">Dark Crawler</a>
+      <a href="/dominion/">DOMINION</a>
       <a href="/news/">News</a>
+      <a href="/press/">Press</a>
+      <span class="lang"><a href="/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/tr/" hreflang="tr" lang="tr">TR</a></span>
     </div>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="art" role="img" aria-label="DOMINION: Galactic Realms"></div>
+  <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1 class="sr">DOMINION: Galactic Realms</h1>
-    <span class="tag">In development</span>
-    <p style="margin-top:18px">A galaxy of many thrones and no peace. The story is already unfolding on WEBTOON. The game is coming.</p>
-    <div class="btns">
-      <a class="btn primary" href="#dominion">Discover the universe</a>
-      <a class="btn" href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener">Read on WEBTOON</a>
+    <div class="hero-head">
+      <div class="eyebrow in-1">KTX Games · Independent studio</div>
+      <h1 class="in-2">Worlds you can <span class="goldtext">play today</span></h1>
+      <p class="in-3">Ride a dragon across the Misty Isles, or command a giant warship in the Void War. Both free on Android, both playable offline.</p>
     </div>
+
+    <div class="portals in-4">
+      <article class="portal mk" data-tilt>
+        <video data-auto muted loop playsinline preload="none" poster="/media/mk_fire.jpg" aria-hidden="true"><source src="/media/mk_fire.mp4" type="video/mp4"></video>
+        <div class="glare"></div>
+        <div class="top"><span class="chip">Open world RPG</span><span class="chip">Plays offline</span></div>
+        <div class="body">
+          <div class="title"><img src="/img/mk_icon.png" alt="" width="60" height="60"><div><h2>Mythkeepers</h2><div class="g">Dragons · Legends · Armies</div></div></div>
+          <p>Tame a young dragon, duel legends from Celtic and Norse folklore and unite five kingdoms against the Hush.</p>
+          <div class="btns">
+            <a class="btn primary pulse" href="https://play.google.com/store/apps/details?id=com.ktxtechnology.mythkeepers&amp;utm_source=ktxgames.com&amp;utm_medium=website&amp;utm_campaign=home&amp;referrer=utm_source%3Dktxgames.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Play free</a>
+            <a class="more-link" href="/mythkeepers/">Explore &rarr;</a>
+          </div>
+        </div>
+        <div class="bar"></div>
+      </article>
+
+      <article class="portal dc" data-tilt>
+        <video data-auto muted loop playsinline preload="none" poster="/media/dc_command.jpg" aria-hidden="true"><source src="/media/dc_command.mp4" type="video/mp4"></video>
+        <div class="glare"></div>
+        <div class="top"><span class="chip">3D space shooter</span><span class="chip">Plays offline</span></div>
+        <div class="body">
+          <div class="title"><img src="/img/dc_icon.png" alt="" width="60" height="60"><div><h2>Dark Crawler</h2><div class="g">Swarms · Warships · Void War</div></div></div>
+          <p>Fly a starfighter through endless alien swarms, then call in a giant warship and take command of it yourself.</p>
+          <div class="btns">
+            <a class="btn primary pulse" href="https://play.google.com/store/apps/details?id=com.ktxtechnology.darkcrawler&amp;utm_source=ktxgames.com&amp;utm_medium=website&amp;utm_campaign=home&amp;referrer=utm_source%3Dktxgames.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Play free</a>
+            <a class="more-link" href="/dark-crawler/">Explore &rarr;</a>
+          </div>
+        </div>
+        <div class="bar"></div>
+      </article>
+    </div>
+    <a class="scroll-cue" href="#mythkeepers" aria-label="Scroll down"></a>
   </div>
 </header>
 
-<section id="dominion">
-  <div class="wrap dom">
-    <img class="poster" src="img/dominion_poster.jpg" alt="DOMINION: Galactic Realms poster" loading="lazy">
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>Fly your own dragon</span><span>Command a giant warship</span><span>Real-time duels</span><span>Besiege castles</span><span>Eight-chapter Void War</span><span>Unite five kingdoms</span><span>Daily missions</span><span>Free on Android</span>
+  <span>Fly your own dragon</span><span>Command a giant warship</span><span>Real-time duels</span><span>Besiege castles</span><span>Eight-chapter Void War</span><span>Unite five kingdoms</span><span>Daily missions</span><span>Free on Android</span>
+</div></div>
+
+<section class="showcase mk" id="mythkeepers">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap grid">
     <div>
-      <h2>The universe</h2>
-      <blockquote>
-        <p>The galaxy has many thrones and no peace. Kayra calls itself master of the stars. The seven houses of Kimeria bow to no one. Kranaza, Misya, Ayanis and the slavers of Sardes fight for their own dominion, while an old order of sacred dynasties refuses to die.</p>
-        <p>On the frontier world of Luvya, a five-year-old boy is taken from the ruins of the Ghost Zone. No one knows whose blood runs in his veins. Not yet.</p>
-      </blockquote>
-
-      <div class="cards">
-        <div class="card">
-          <h3>WEBTOON comic</h3>
-          <p>The illustrated series. New episode every Friday.</p>
-          <a class="btn" href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener">Read free</a>
-          <a class="btn" href="/dominion/">Explore the universe</a>
-        </div>
-        <div class="card">
-          <h3>Web novel</h3>
-          <p>The full story in prose, chapter by chapter.</p>
-          <a class="btn" href="https://www.webnovel.com/book/36613058000217105" target="_blank" rel="noopener">Read free</a>
-        </div>
-        <div class="card">
-          <h3>Trailers</h3>
-          <p>Cinematic shorts from the DOMINION universe.</p>
-          <a class="btn" href="https://www.youtube.com/@dominiongalacticrealms" target="_blank" rel="noopener">Watch on YouTube</a>
-        </div>
+      <div class="eyebrow">Open world fantasy RPG</div>
+      <div class="head"><img src="/img/mk_icon.png" alt="" width="72" height="72"><h2>Mythkeepers</h2></div>
+      <p class="lead" style="margin-bottom:0">The old stories are fading, and the legends in them are forgetting themselves. You are a Mythkeeper, a wandering wizard with a staff of light.</p>
+      <ul class="feats">
+        <li>Your own dragon in the first minutes. Fly anywhere in one open world.</li>
+        <li>Real-time duels: read the red on the ground, roll out, strike back.</li>
+        <li>Raise an army, break castle gates with a ram and unite five kingdoms.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b data-count="5">5</b><span>Kingdoms</span></div>
+        <div class="stat"><b data-count="14">14</b><span>Hidden caches</span></div>
+        <div class="stat"><b data-count="12">12</b><span>Sky-feathers</span></div>
       </div>
-
-      <div class="dev">
-        <strong>The game is in development.</strong> A DOMINION game set in this universe is being built by KTX Games. Follow us to see it first and hear the moment it launches.
+      <div class="btns">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.ktxtechnology.mythkeepers&amp;utm_source=ktxgames.com&amp;utm_medium=website&amp;utm_campaign=home&amp;referrer=utm_source%3Dktxgames.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Get it on Google Play</a>
+        <a class="btn ghost" href="/mythkeepers/guide/">Read the guide</a>
+      </div>
+    </div>
+    <div>
+      <div class="slides">
+        <img src="/img/mk/screens/01.jpg" alt="Fly your own dragon" width="640" height="360">
+        <img src="/img/mk/screens/02.jpg" alt="Command armies, besiege castles" width="640" height="360" loading="lazy">
+        <img src="/img/mk/screens/03.jpg" alt="Real-time action combat" width="640" height="360" loading="lazy">
+        <img src="/img/mk/screens/05.jpg" alt="Explore a living open world" width="640" height="360" loading="lazy">
+        <img src="/img/mk/screens/06.jpg" alt="Soar over castles and coasts" width="640" height="360" loading="lazy">
+        <img src="/img/mk/screens/07.jpg" alt="Break the gates with a ram" width="640" height="360" loading="lazy">
+        <img src="/img/mk/screens/08.jpg" alt="Unite the five kingdoms" width="640" height="360" loading="lazy">
       </div>
     </div>
   </div>
 </section>
 
-<section id="games" style="background:#0e0d11">
-  <div class="wrap">
-    <h2>Our games</h2>
-    <p class="lead">Free to play on Android.</p>
-
-    <div class="game">
-      <div>
-        <div class="head">
-          <img src="img/mk_icon.png" alt="">
-          <div><h3>Mythkeepers</h3><div class="genre">Open world fantasy RPG</div></div>
-        </div>
-        <p>Fly your own dragon, fight legends from old folktales in real-time combat, command armies and besiege castles to unite the five kingdoms.</p>
-        <div class="btns"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.ktxtechnology.mythkeepers&amp;utm_source=ktxgames.com&amp;utm_medium=website&amp;utm_campaign=home&amp;referrer=utm_source%3Dktxgames.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn" href="/mythkeepers/">Learn more</a></div>
+<section class="showcase dc flip" id="dark-crawler">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">3D space shooter</div>
+      <div class="head"><img src="/img/dc_icon.png" alt="" width="72" height="72"><h2>Dark Crawler</h2></div>
+      <p class="lead" style="margin-bottom:0">Pilot a starfighter through endless alien swarms, pick new weapons in the middle of battle and call a giant warship to fight beside you.</p>
+      <ul class="feats">
+        <li>Summon your flagship, then tap TAKE COMMAND and fly it yourself.</li>
+        <li>Season 1, the Void War: a story told over the radio in eight chapters.</li>
+        <li>Daily missions, a new power every level and four fighters to master.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b data-count="8">8</b><span>Story chapters</span></div>
+        <div class="stat"><b data-count="4">4</b><span>Fighters</span></div>
+        <div class="stat"><b data-count="3">3</b><span>Flagships</span></div>
       </div>
-      <div>
-        <img class="feature" src="img/mk_feature.jpg" alt="Mythkeepers" loading="lazy">
-        <div class="shots">
-          <img src="img/mk_1.jpg" alt="" loading="lazy"><img src="img/mk_2.jpg" alt="" loading="lazy"><img src="img/mk_3.jpg" alt="" loading="lazy">
-        </div>
-      </div>
-    </div>
-
-    <div class="game">
-      <div>
-        <div class="head">
-          <img src="img/dc_icon.png" alt="">
-          <div><h3>Dark Crawler</h3><div class="genre">Space shooter</div></div>
-        </div>
-        <p>Build your fleet and fight the Void War. Eight story chapters told over the radio, daily missions and upgrades for your ships.</p>
-        <div class="btns"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.ktxtechnology.darkcrawler&amp;utm_source=ktxgames.com&amp;utm_medium=website&amp;utm_campaign=home&amp;referrer=utm_source%3Dktxgames.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn" href="/dark-crawler/">Learn more</a></div>
-      </div>
-      <div>
-        <img class="feature" src="img/dc_feature.jpg" alt="Dark Crawler" loading="lazy">
-        <div class="shots">
-          <img src="img/dc_1.jpg" alt="" loading="lazy"><img src="img/dc_2.jpg" alt="" loading="lazy"><img src="img/dc_3.jpg" alt="" loading="lazy">
-        </div>
+      <div class="btns">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.ktxtechnology.darkcrawler&amp;utm_source=ktxgames.com&amp;utm_medium=website&amp;utm_campaign=home&amp;referrer=utm_source%3Dktxgames.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Get it on Google Play</a>
+        <a class="btn ghost" href="/dark-crawler/">Learn more</a>
       </div>
     </div>
-    <p class="lead" style="margin-top:36px"><img src="img/st/icon.png" alt="" style="width:28px;height:28px;border-radius:7px;vertical-align:middle;margin-right:8px">Also from us: <a href="/subtracker/"><strong>SubTracker</strong></a>, a free subscription tracker and bill reminder for Android.</p>
+    <div>
+      <div class="slides">
+        <img src="/img/dc/screens/02.jpg" alt="Take command of a warship" width="640" height="360">
+        <img src="/img/dc/screens/01.jpg" alt="Blast through enemy fleets" width="640" height="360" loading="lazy">
+        <img src="/img/dc/screens/03.jpg" alt="Call in your flagship" width="640" height="360" loading="lazy">
+        <img src="/img/dc/screens/04.jpg" alt="Destroy giant enemy carriers" width="640" height="360" loading="lazy">
+        <img src="/img/dc/screens/05.jpg" alt="Pick a new power every level" width="640" height="360" loading="lazy">
+        <img src="/img/dc/screens/06.jpg" alt="Four fighters, four special abilities" width="640" height="360" loading="lazy">
+        <img src="/img/dc/screens/08.jpg" alt="Daily missions and rewards" width="640" height="360" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dominion-band" id="dominion">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div>
+      <span class="tag">In development</span>
+      <h2 class="goldtext">DOMINION</h2>
+      <div class="sub">Galactic Realms</div>
+      <blockquote>The galaxy has many thrones and no peace. Kayra calls itself master of the stars. The seven houses of Kimeria bow to no one. Kranaza, Misya, Ayanis and the slavers of Sardes fight for their own dominion, while an old order of sacred dynasties refuses to die.</blockquote>
+      <div class="cards">
+        <div class="card">
+          <h3>WEBTOON comic</h3>
+          <p>The illustrated series. New episode every Friday.</p>
+          <a class="btn sm" href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener">Read free</a>
+        </div>
+        <div class="card">
+          <h3>Web novel</h3>
+          <p>The full story in prose, chapter by chapter.</p>
+          <a class="btn sm" href="https://www.webnovel.com/book/36613058000217105" target="_blank" rel="noopener">Read free</a>
+        </div>
+        <div class="card">
+          <h3>Trailers</h3>
+          <p>Cinematic shorts from the DOMINION universe.</p>
+          <a class="btn sm" href="https://www.youtube.com/@dominiongalacticrealms" target="_blank" rel="noopener">Watch</a>
+        </div>
+      </div>
+      <div class="btns"><a class="btn primary" href="/dominion/">Discover the universe</a></div>
+    </div>
+    <div class="reel">
+      <video data-auto muted loop playsinline preload="none" poster="/media/dominion_trailer.jpg" aria-label="DOMINION: Galactic Realms trailer clip"><source src="/media/dominion_trailer.mp4" type="video/mp4"></video>
+      <span class="chip">Trailer</span>
+    </div>
   </div>
 </section>
 
 <section id="news">
   <div class="wrap">
-    <h2>Latest news</h2>
-    <p class="lead"><a href="/news/mythkeepers-0-9-10-dragon-opening.html"><strong>Mythkeepers 0.9.10: a dragon in the first minutes</strong></a><br>Tame the young dragon Ashling right after your first duel and fly to Brackenford. <a href="/news/">All news</a></p>
+    <div class="eyebrow">Latest news</div>
+    <a class="news-card" href="/news/mythkeepers-0-9-10-dragon-opening.html">
+      <div class="pic"><img src="/img/mk/fly_west.jpg" alt="Riding the dragon west toward Brackenford" loading="lazy"></div>
+      <div class="txt">
+        <span class="tag">Mythkeepers update</span>
+        <h3>A dragon in the first minutes</h3>
+        <p>Version 0.9.10 brings the young dragon Ashling right after your first duel. Tame her and fly to Brackenford.</p>
+        <span class="go">Read the post &rarr;</span>
+      </div>
+    </a>
+    <div class="also"><img src="/img/st/icon.png" alt=""><span>Also from us: <a href="/subtracker/"><strong>SubTracker</strong></a>, a free subscription tracker and bill reminder for Android. <a href="/news/">All news &rarr;</a></span></div>
   </div>
 </section>
 
-<section id="follow">
+<section class="join" id="follow">
   <div class="wrap">
-    <h2>Follow</h2>
-    <p class="lead">News, trailers and launch dates first.</p>
-    <h3 style="margin-bottom:12px;color:var(--gold2)">DOMINION: Galactic Realms</h3>
-    <div class="follow" style="margin-bottom:28px">
-      <a class="btn" href="https://www.youtube.com/@dominiongalacticrealms" target="_blank" rel="noopener">YouTube</a>
-      <a class="btn" href="https://www.instagram.com/dominion.realm/" target="_blank" rel="noopener">Instagram</a>
-      <a class="btn" href="https://www.tiktok.com/@dominion.galactic" target="_blank" rel="noopener">TikTok</a>
-      <a class="btn" href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener">WEBTOON</a>
-    </div>
-    <h3 style="margin-bottom:12px;color:var(--gold2)">KTX Games</h3>
-    <div class="follow">
-      <a class="btn" href="https://www.youtube.com/@ktxgamesstudio" target="_blank" rel="noopener">YouTube</a>
-      <a class="btn" href="https://www.instagram.com/ktxgamesofficial/" target="_blank" rel="noopener">Instagram</a>
+    <div class="eyebrow">Join the journey</div>
+    <h2>See it first</h2>
+    <p class="lead">Trailers, devlogs and launch dates, straight from the studio.</p>
+    <div class="socials">
+      <a class="social" href="https://www.youtube.com/@ktxgamesstudio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube <small>KTX Games</small></a>
+      <a class="social" href="https://www.instagram.com/ktxgamesofficial/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram <small>KTX Games</small></a>
+      <a class="social" href="https://www.youtube.com/@dominiongalacticrealms" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube <small>DOMINION</small></a>
+      <a class="social" href="https://www.instagram.com/dominion.realm/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram <small>DOMINION</small></a>
+      <a class="social" href="https://www.tiktok.com/@dominion.galactic" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok <small>DOMINION</small></a>
+      <a class="social" href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wt"/></svg>WEBTOON <small>DOMINION</small></a>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 KTX Games · <a href="/press/">Press kit</a></span>
-    <span>DOMINION: Galactic Realms is in development.</span>
+<footer class="site-foot">
+<svg class="sr" aria-hidden="true" focusable="false"><defs><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.6v16.8a1 1 0 0 0 1.5.9l14-8.4a1 1 0 0 0 0-1.8l-14-8.4A1 1 0 0 0 6 3.6z"/></symbol><symbol id="i-yt" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></symbol><symbol id="i-ig" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.3-4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol><symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></symbol><symbol id="i-wt" viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7.5L7 21v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 4.5v2h10v-2zm0 4v2h7v-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3zM5.6 7 12 11.2 18.4 7z"/></symbol></defs></svg>
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="/"><img src="/img/ktx_logo.png" alt="" width="32" height="32">KTX GAMES</a>
+      <p>An independent studio making free games for Android, and the DOMINION universe.</p>
+      <div class="icons"><a href="https://www.youtube.com/@ktxgamesstudio" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a><a href="https://www.instagram.com/ktxgamesofficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@dominion.galactic" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a><a href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener" aria-label="WEBTOON"><svg aria-hidden="true"><use href="#i-wt"/></svg></a><a href="mailto:techzagros@gmail.com" aria-label="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></div></div>
+    <div><h4>Games</h4><a href="/mythkeepers/">Mythkeepers</a><a href="/mythkeepers/guide/">Mythkeepers guide</a><a href="/dark-crawler/">Dark Crawler</a><a href="/dominion/">DOMINION</a><a href="/subtracker/">SubTracker</a></div>
+    <div><h4>Studio</h4><a href="/news/">News</a><a href="/press/">Press kit</a><a href="mailto:techzagros@gmail.com">techzagros@gmail.com</a></div>
+    <div><h4>Legal</h4><a href="/privacy-policy-darkcrawler.html">Privacy (Dark Crawler)</a><a href="/delete-account.html">Delete account (SubTracker)</a></div>
   </div>
+  <div class="wrap foot-bottom"><span>© 2026 KTX Games. All rights reserved.</span><span><a href="/" hreflang="en">English</a> · <a href="/tr/" hreflang="tr">Türkçe</a></span></div>
 </footer>
-
 </body>
 </html>

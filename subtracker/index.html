@@ -19,6 +19,11 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://ktxgames.com/subtracker/">
 <link rel="icon" href="/img/st/icon.png">
+<meta name="theme-color" content="#08080b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;display=swap">
+<script src="/js/site.js" defer></script>
 <link rel="stylesheet" href="/css/site.css">
 <style>
   .phones { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
@@ -34,14 +39,17 @@
 </head>
 <body>
 
-<nav>
+<nav class="site-nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/img/ktx_logo.png" alt="">KTX GAMES</a>
+    <a class="brand" href="/"><img src="/img/ktx_logo.png" alt="" width="32" height="32">KTX GAMES</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="links">
-      <a href="/dominion/">DOMINION</a>
       <a href="/mythkeepers/">Mythkeepers</a>
       <a href="/dark-crawler/">Dark Crawler</a>
+      <a href="/dominion/">DOMINION</a>
       <a href="/news/">News</a>
+      <a href="/press/">Press</a>
+      <span class="lang"><a href="/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/tr/" hreflang="tr" lang="tr">TR</a></span>
     </div>
   </div>
 </nav>
@@ -121,11 +129,17 @@
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 KTX Games</span>
-    <span><a href="/">Home</a> · <a href="/news/">News</a> · <a href="/press/">Press</a> · <a href="/delete-account.html">Delete account</a></span>
+<footer class="site-foot">
+<svg class="sr" aria-hidden="true" focusable="false"><defs><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.6v16.8a1 1 0 0 0 1.5.9l14-8.4a1 1 0 0 0 0-1.8l-14-8.4A1 1 0 0 0 6 3.6z"/></symbol><symbol id="i-yt" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></symbol><symbol id="i-ig" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.3-4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol><symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></symbol><symbol id="i-wt" viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7.5L7 21v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 4.5v2h10v-2zm0 4v2h7v-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3zM5.6 7 12 11.2 18.4 7z"/></symbol></defs></svg>
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="/"><img src="/img/ktx_logo.png" alt="" width="32" height="32">KTX GAMES</a>
+      <p>An independent studio making free games for Android, and the DOMINION universe.</p>
+      <div class="icons"><a href="https://www.youtube.com/@ktxgamesstudio" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a><a href="https://www.instagram.com/ktxgamesofficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@dominion.galactic" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a><a href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener" aria-label="WEBTOON"><svg aria-hidden="true"><use href="#i-wt"/></svg></a><a href="mailto:techzagros@gmail.com" aria-label="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></div></div>
+    <div><h4>Games</h4><a href="/mythkeepers/">Mythkeepers</a><a href="/mythkeepers/guide/">Mythkeepers guide</a><a href="/dark-crawler/">Dark Crawler</a><a href="/dominion/">DOMINION</a><a href="/subtracker/">SubTracker</a></div>
+    <div><h4>Studio</h4><a href="/news/">News</a><a href="/press/">Press kit</a><a href="mailto:techzagros@gmail.com">techzagros@gmail.com</a></div>
+    <div><h4>Legal</h4><a href="/privacy-policy-darkcrawler.html">Privacy (Dark Crawler)</a><a href="/delete-account.html">Delete account (SubTracker)</a></div>
   </div>
+  <div class="wrap foot-bottom"><span>© 2026 KTX Games. All rights reserved.</span><span><a href="/" hreflang="en">English</a> · <a href="/tr/" hreflang="tr">Türkçe</a></span></div>
 </footer>
 
 </body>
