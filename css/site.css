@@ -302,3 +302,25 @@ footer.site-foot { border-top:1px solid #1d1a22; padding:56px 0 34px; color:var(
   *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
   .js .rv { opacity:1; transform:none; }
 }
+
+/* DOMINION galaxy guide (/dominion/worlds/, /tr/dominion/evren/) */
+.gmap { position:relative; border-radius:14px; overflow:hidden; border:1px solid #2a2530; margin:26px 0 8px; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+.gmap img { display:block; width:100%; height:auto; filter:saturate(1.15) brightness(.9); }
+.gmap::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 55%, rgba(8,8,11,.55)); pointer-events:none; }
+.gmap a { position:absolute; transform:translate(-50%,-50%); z-index:1; font-family:var(--display); font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:clamp(11px,1.6vw,19px); color:#fff; text-decoration:none; padding:.35em .8em; border-radius:999px; background:rgba(8,8,11,.55); border:1px solid rgba(255,255,255,.22); backdrop-filter:blur(3px); transition:transform .2s, border-color .2s, box-shadow .2s; white-space:nowrap; }
+.gmap a:hover, .gmap a:focus-visible { transform:translate(-50%,-50%) scale(1.08); border-color:var(--gold2); box-shadow:0 0 22px rgba(240,197,106,.35); }
+.gmap a small { display:block; font-family:inherit; font-size:.62em; letter-spacing:.1em; color:var(--dim); font-weight:500; }
+.maphint { color:var(--dim); font-size:14px; margin:0 0 6px; }
+.realm { padding:64px 0; border-top:1px solid #1d1a22; scroll-margin-top:70px; }
+.realm .head { display:flex; gap:22px; align-items:center; margin-bottom:10px; }
+.realm .head img { width:96px; height:96px; flex:none; filter:drop-shadow(0 6px 18px rgba(0,0,0,.6)); }
+.realm .where { color:var(--gold2); font-size:13px; letter-spacing:.14em; text-transform:uppercase; }
+.realm h2 { margin:4px 0 0; }
+.facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:22px 0 0; padding:0; list-style:none; }
+.facts li { background:var(--panel); border:1px solid #26222c; border-radius:10px; padding:12px 14px; font-size:15px; color:#d8d2c8; }
+.facts b { display:block; color:var(--gold2); font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; margin-bottom:4px; }
+.kira { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:18px 0 0; }
+.kira div { border:1px solid #3a2228; background:linear-gradient(160deg,#1a1013,#0e0b0e); border-radius:10px; padding:10px 12px; font-size:14px; color:var(--dim); }
+.kira strong { display:block; color:#ff8b7a; font-family:var(--display); letter-spacing:.08em; font-size:16px; }
+.realm .note { background:var(--panel); border:1px solid #26222c; border-radius:8px; padding:14px 16px; margin:18px 0 0; color:#d8d2c8; font-size:16px; }
+@media (max-width:640px) { .realm .head img { width:72px; height:72px; } .gmap a small { display:none; } }

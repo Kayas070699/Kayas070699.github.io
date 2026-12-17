@@ -93,6 +93,8 @@ PAGES = {
   "dark-crawler/index.html":          ("en", "dc",   {"en": "/dark-crawler/", "tr": "/tr/dark-crawler/"}, None),
   "tr/dark-crawler/index.html":       ("tr", "dc",   {"en": "/dark-crawler/", "tr": "/tr/dark-crawler/"}, None),
   "dominion/index.html":              ("en", "dom",  EN_TR, None),
+  "dominion/worlds/index.html":       ("en", "dom",  {"en": "/dominion/worlds/", "tr": "/tr/dominion/evren/"}, None),
+  "tr/dominion/evren/index.html":     ("tr", "dom",  {"en": "/dominion/worlds/", "tr": "/tr/dominion/evren/"}, None),
   "news/index.html":                  ("en", "news", EN_TR, None),
   "news/mythkeepers-0-9-10-dragon-opening.html": ("en", "news", EN_TR, None),
   "press/index.html":                 ("en", "press", EN_TR, None),
