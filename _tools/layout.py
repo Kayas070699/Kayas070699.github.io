@@ -22,15 +22,15 @@ SPRITE = ('<svg class="sr" aria-hidden="true" focusable="false"><defs>'
 L = {
   "en": dict(home="/", mk="/mythkeepers/", dc="/dark-crawler/", news="News", press="Press", menu="Menu",
              blurb="An independent studio making free games for Android, and the DOMINION universe.",
-             games="Games", studio="Studio", legal="Legal", guide="Mythkeepers guide", newsl="News", pressl="Press kit",
+             games="Games", studio="Studio", legal="Legal", guide="Mythkeepers guide", guideurl="/mythkeepers/guide/", newsl="News", pressl="Press kit",
              contact="Contact", priv="Privacy (Dark Crawler)", delete="Delete account (SubTracker)", rights="All rights reserved."),
   "tr": dict(home="/tr/", mk="/tr/mythkeepers/", dc="/tr/dark-crawler/", news="Haberler", press="Basın", menu="Menü",
              blurb="Android için ücretsiz oyunlar ve DOMINION evrenini yapan bağımsız bir oyun stüdyosu.",
-             games="Oyunlar", studio="Stüdyo", legal="Yasal", guide="Mythkeepers rehberi (EN)", newsl="Haberler", pressl="Basın kiti",
+             games="Oyunlar", studio="Stüdyo", legal="Yasal", guide="Mythkeepers rehberi", guideurl="/tr/mythkeepers/rehber/", newsl="Haberler", pressl="Basın kiti",
              contact="İletişim", priv="Gizlilik (Dark Crawler)", delete="Hesap silme (SubTracker)", rights="Tüm hakları saklıdır."),
   "pt": dict(home="/", mk="/pt/mythkeepers/", dc="/dark-crawler/", news="Notícias", press="Imprensa", menu="Menu",
              blurb="Um estúdio independente de jogos gratuitos para Android e do universo DOMINION.",
-             games="Jogos", studio="Estúdio", legal="Legal", guide="Guia de Mythkeepers (EN)", newsl="Notícias", pressl="Kit de imprensa",
+             games="Jogos", studio="Estúdio", legal="Legal", guide="Guia de Mythkeepers (EN)", guideurl="/mythkeepers/guide/", newsl="Notícias", pressl="Kit de imprensa",
              contact="Contato", priv="Privacidade (Dark Crawler)", delete="Excluir conta (SubTracker)", rights="Todos os direitos reservados."),
 }
 
@@ -68,7 +68,7 @@ def footer(lang, alts):
       '<a href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener" aria-label="WEBTOON"><svg aria-hidden="true"><use href="#i-wt"/></svg></a>'
       f'<a href="mailto:{EMAIL}" aria-label="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>'
       '</div></div>\n'
-      f'    <div><h4>{s["games"]}</h4><a href="{s["mk"]}">Mythkeepers</a><a href="/mythkeepers/guide/">{s["guide"]}</a><a href="{s["dc"]}">Dark Crawler</a><a href="/dominion/">DOMINION</a><a href="/subtracker/">SubTracker</a></div>\n'
+      f'    <div><h4>{s["games"]}</h4><a href="{s["mk"]}">Mythkeepers</a><a href="{s["guideurl"]}">{s["guide"]}</a><a href="{s["dc"]}">Dark Crawler</a><a href="/dominion/">DOMINION</a><a href="/subtracker/">SubTracker</a></div>\n'
       f'    <div><h4>{s["studio"]}</h4><a href="/news/">{s["newsl"]}</a><a href="/press/">{s["pressl"]}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>\n'
       f'    <div><h4>{s["legal"]}</h4><a href="/privacy-policy-darkcrawler.html">{s["priv"]}</a><a href="/delete-account.html">{s["delete"]}</a></div>\n'
       '  </div>\n'
@@ -88,7 +88,8 @@ PAGES = {
   "mythkeepers/index.html":           ("en", "mk",   {"en": "/mythkeepers/", "tr": "/tr/mythkeepers/", "pt": "/pt/mythkeepers/"}, None),
   "tr/mythkeepers/index.html":        ("tr", "mk",   {"en": "/mythkeepers/", "tr": "/tr/mythkeepers/", "pt": "/pt/mythkeepers/"}, None),
   "pt/mythkeepers/index.html":        ("pt", "mk",   {"en": "/mythkeepers/", "tr": "/tr/mythkeepers/", "pt": "/pt/mythkeepers/"}, None),
-  "mythkeepers/guide/index.html":     ("en", "mk",   EN_TR, None),
+  "mythkeepers/guide/index.html":     ("en", "mk",   {"en": "/mythkeepers/guide/", "tr": "/tr/mythkeepers/rehber/"}, None),
+  "tr/mythkeepers/rehber/index.html": ("tr", "mk",   {"en": "/mythkeepers/guide/", "tr": "/tr/mythkeepers/rehber/"}, None),
   "dark-crawler/index.html":          ("en", "dc",   {"en": "/dark-crawler/", "tr": "/tr/dark-crawler/"}, None),
   "tr/dark-crawler/index.html":       ("tr", "dc",   {"en": "/dark-crawler/", "tr": "/tr/dark-crawler/"}, None),
   "dominion/index.html":              ("en", "dom",  EN_TR, None),
