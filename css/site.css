@@ -324,3 +324,20 @@ footer.site-foot { border-top:1px solid #1d1a22; padding:56px 0 34px; color:var(
 .kira strong { display:block; color:#ff8b7a; font-family:var(--display); letter-spacing:.08em; font-size:16px; }
 .realm .note { background:var(--panel); border:1px solid #26222c; border-radius:8px; padding:14px 16px; margin:18px 0 0; color:#d8d2c8; font-size:16px; }
 @media (max-width:640px) { .realm .head img { width:72px; height:72px; } .gmap a small { display:none; } }
+.gmap-ov { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; transition:opacity .25s; }
+.gmap.picked > a { opacity:0; pointer-events:none; }
+.gmap > a { transition:opacity .25s, transform .2s, border-color .2s, box-shadow .2s; }
+.gmap-chips span { position:absolute; transform:translate(-50%,-50%); z-index:2; pointer-events:none; animation:chipIn .35s both; }
+.gmap-chips .chip { font-family:var(--display); font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:clamp(9px,1.15vw,14px); color:#fff; background:rgba(8,8,11,.72); border:1px solid rgba(255,255,255,.35); padding:.25em .6em; border-radius:999px; white-space:nowrap; text-shadow:0 1px 3px #000; }
+.gmap-chips .dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.55); box-shadow:0 0 8px rgba(255,255,255,.6); }
+@keyframes chipIn { from { opacity:0; transform:translate(-50%,-30%) scale(.9); } to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+.gmap-panel { --rc:var(--gold2); margin:14px 0 0; background:var(--panel); border:1px solid #26222c; border-left:4px solid var(--rc); border-radius:10px; padding:16px 18px; animation:panelIn .3s both; }
+@keyframes panelIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.gmap-panel .t { display:flex; justify-content:space-between; align-items:center; }
+.gmap-panel b { font-family:var(--display); font-size:22px; letter-spacing:.08em; text-transform:uppercase; color:var(--rc); }
+.gmap-panel .x { background:none; border:1px solid #3a3440; color:#ddd; width:34px; height:34px; border-radius:50%; font-size:20px; cursor:pointer; line-height:1; }
+.gmap-panel p { margin:6px 0 10px; color:#d8d2c8; }
+.gmap-panel ul { list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:0; }
+.gmap-panel li { border:1px solid #3a3440; border-radius:999px; padding:4px 12px; font-size:14px; color:#eee; }
+.gmap-panel li.more { color:var(--dim); border-style:dashed; }
+@media (prefers-reduced-motion: reduce) { .gmap-chips span, .gmap-panel { animation:none; } }

@@ -296,3 +296,97 @@
     window.dataLayer.push({ event: 'play_store_click', game: m ? m[1] : '', link_page: location.pathname });
   });
 })();
+
+/* ---- DOMINION galaxy map: tap a region to reveal its houses and states ---- */
+(function () {
+  var map = document.querySelector('.gmap[data-idmap]');
+  var dataEl = document.getElementById('gmap-data');
+  if (!map || !dataEl) return;
+  var D = JSON.parse(dataEl.textContent);
+  var img = map.querySelector('img');
+  var W = 1200, H = 540, ids = null, sel = -1;
+  var COL = [[235,64,52],[240,170,60],[70,140,255],[60,210,140],[175,100,255],[150,155,170]];
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'gmap-ov';
+  map.insertBefore(cv, img.nextSibling);
+  var ctx = cv.getContext('2d');
+  var chips = document.createElement('div'); chips.className = 'gmap-chips'; map.appendChild(chips);
+  var panel = document.createElement('div'); panel.className = 'gmap-panel'; panel.hidden = true;
+  map.parentNode.insertBefore(panel, map.nextSibling);
+
+  var src = new Image();
+  src.onload = function () {
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d'); x.drawImage(src, 0, 0);
+    var px = x.getImageData(0, 0, W, H).data;
+    ids = new Int16Array(W * H);
+    for (var i = 0; i < W * H; i++) ids[i] = px[i * 4] - 1;
+    map.classList.add('ready');
+  };
+  src.src = map.getAttribute('data-idmap');
+
+  function regionAt(e) {
+    var r = map.getBoundingClientRect();
+    var x = Math.floor((e.clientX - r.left) / r.width * W), y = Math.floor((e.clientY - r.top) / r.height * H);
+    if (!ids || x < 0 || y < 0 || x >= W || y >= H) return -1;
+    var p = ids[y * W + x];
+    return p >= 0 && D.p[p] ? D.p[p].r : -1;
+  }
+
+  function paint(reg) {
+    ctx.clearRect(0, 0, W, H);
+    if (reg < 0 || !ids) return;
+    var im = ctx.createImageData(W, H), d = im.data, c = COL[reg];
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var i = y * W + x, p = ids[i], inR = p >= 0 && D.p[p].r === reg, o = i * 4;
+      if (!inR) { d[o + 3] = 170; continue; }
+      var edge = false, inner = false;
+      for (var k = 0; k < 4 && !edge; k++) {
+        var nx = x + (k === 0 ? 1 : k === 1 ? -1 : 0), ny = y + (k === 2 ? 1 : k === 3 ? -1 : 0);
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        var q = ids[ny * W + nx];
+        if (q < 0 || D.p[q].r !== reg) edge = true; else if (q !== p) inner = true;
+      }
+      if (edge) { d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
+      else if (inner) { d[o] = 255; d[o + 1] = 255; d[o + 2] = 255; d[o + 3] = 150; }
+      else { d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 38; }
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+
+  function select(reg) {
+    sel = reg;
+    map.classList.toggle('picked', reg >= 0);
+    paint(reg);
+    chips.innerHTML = '';
+    if (reg < 0) { panel.hidden = true; return; }
+    var R = D.r[reg], names = [], unnamed = 0;
+    D.p.forEach(function (p) {
+      if (p.r !== reg) return;
+      var el = document.createElement('span');
+      el.style.left = p.x + '%'; el.style.top = p.y + '%';
+      if (p.ph) { el.className = 'dot'; unnamed++; }
+      else { el.className = 'chip'; el.textContent = p.n; names.push(p.n); }
+      chips.appendChild(el);
+    });
+    panel.style.setProperty('--rc', 'rgb(' + COL[reg].join(',') + ')');
+    panel.innerHTML = '<div class="t"><b></b><button type="button" class="x" aria-label="' + D.close + '">×</button></div><p></p><ul></ul><a class="btn"></a>';
+    panel.querySelector('b').textContent = R.n;
+    panel.querySelector('p').textContent = R.d;
+    var ul = panel.querySelector('ul');
+    names.forEach(function (n) { var li = document.createElement('li'); li.textContent = n; ul.appendChild(li); });
+    if (unnamed) { var li = document.createElement('li'); li.className = 'more'; li.textContent = D.unnamed.replace('{n}', unnamed); ul.appendChild(li); }
+    var a = panel.querySelector('a'); a.href = R.h; a.textContent = D.more;
+    panel.querySelector('.x').onclick = function () { select(-1); };
+    panel.hidden = false;
+  }
+
+  map.addEventListener('click', function (e) {
+    var lab = e.target.closest('a[data-r]');
+    var reg = lab ? +lab.getAttribute('data-r') : regionAt(e);
+    if (lab || reg >= 0) e.preventDefault();
+    if (reg < 0) return;
+    select(reg === sel ? -1 : reg);
+  });
+  map.addEventListener('mousemove', function (e) { map.style.cursor = regionAt(e) >= 0 ? 'pointer' : ''; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sel >= 0) select(-1); });
+})();
