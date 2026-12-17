@@ -304,7 +304,7 @@
   if (!map || !dataEl) return;
   var D = JSON.parse(dataEl.textContent);
   var img = map.querySelector('img');
-  var W = 1200, H = 540, ids = null, sel = -1;
+  var W = 1200, H = 540, ids = null, sel = -1, hov = -1;
   var COL = [[235,64,52],[240,170,60],[70,140,255],[60,210,140],[175,100,255],[150,155,170]];
   var cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'gmap-ov';
   map.insertBefore(cv, img.nextSibling);
@@ -332,13 +332,25 @@
     return p >= 0 && D.p[p] ? D.p[p].r : -1;
   }
 
-  function paint(reg) {
+  /* hover = true: a light preview (outline + soft tint, rest of the map untouched) */
+  function paint(reg, hover) {
     ctx.clearRect(0, 0, W, H);
     if (reg < 0 || !ids) return;
     var im = ctx.createImageData(W, H), d = im.data, c = COL[reg];
     for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
       var i = y * W + x, p = ids[i], inR = p >= 0 && D.p[p].r === reg, o = i * 4;
-      if (!inR) { d[o + 3] = 170; continue; }
+      if (!inR) { if (!hover) d[o + 3] = 170; continue; }
+      if (hover) {
+        var e2 = false;
+        for (var k2 = 0; k2 < 4 && !e2; k2++) {
+          var ax = x + (k2 === 0 ? 1 : k2 === 1 ? -1 : 0), ay = y + (k2 === 2 ? 1 : k2 === 3 ? -1 : 0);
+          if (ax < 0 || ay < 0 || ax >= W || ay >= H) continue;
+          var q2 = ids[ay * W + ax];
+          if (q2 < 0 || D.p[q2].r !== reg) e2 = true;
+        }
+        d[o] = e2 ? c[0] : 255; d[o + 1] = e2 ? c[1] : 255; d[o + 2] = e2 ? c[2] : 255; d[o + 3] = e2 ? 230 : 22;
+        continue;
+      }
       var edge = false, inner = false;
       for (var k = 0; k < 4 && !edge; k++) {
         var nx = x + (k === 0 ? 1 : k === 1 ? -1 : 0), ny = y + (k === 2 ? 1 : k === 3 ? -1 : 0);
@@ -354,18 +366,19 @@
   }
 
   function select(reg) {
-    sel = reg;
+    sel = reg; hov = -1;
     map.classList.toggle('picked', reg >= 0);
-    paint(reg);
+    paint(reg, false);
     chips.innerHTML = '';
     if (reg < 0) { panel.hidden = true; return; }
     var R = D.r[reg], names = [], unnamed = 0;
     D.p.forEach(function (p) {
       if (p.r !== reg) return;
+      if (p.ph) { unnamed++; return; }   /* unnamed places: no marker on the map, only counted in the list */
       var el = document.createElement('span');
       el.style.left = p.x + '%'; el.style.top = p.y + '%';
-      if (p.ph) { el.className = 'dot'; unnamed++; }
-      else { el.className = 'chip'; el.textContent = p.n; names.push(p.n); }
+      el.className = 'chip'; el.textContent = p.n;
+      if (names.indexOf(p.n) < 0) names.push(p.n);   /* e.g. two Sardes holdings: one entry in the list */
       chips.appendChild(el);
     });
     panel.style.setProperty('--rc', 'rgb(' + COL[reg].join(',') + ')');
@@ -387,6 +400,24 @@
     if (reg < 0) return;
     select(reg === sel ? -1 : reg);
   });
-  map.addEventListener('mousemove', function (e) { map.style.cursor = regionAt(e) >= 0 ? 'pointer' : ''; });
+  map.addEventListener('mousemove', function (e) {
+    var lab = e.target.closest('a[data-r]');
+    var reg = lab ? +lab.getAttribute('data-r') : regionAt(e);
+    map.style.cursor = reg >= 0 ? 'pointer' : '';
+    if (sel < 0 && reg !== hov) { hov = reg; paint(reg, true); }
+  });
+  map.addEventListener('mouseleave', function () { if (sel < 0 && hov >= 0) { hov = -1; paint(-1); } });
+
+  /* capitals: small labels next to the stars drawn in the map image */
+  (D.c || []).forEach(function (c) {
+    var el = document.createElement('span');
+    el.className = 'gmap-cap' + (c.s ? ' story' : '');
+    el.style.left = c.x + '%'; el.style.top = c.y + '%';
+    el.textContent = c.n;
+    if (c.t) el.title = c.t;
+    map.appendChild(el);
+  });
+  /* region labels appear one after another when the map is ready */
+  [].forEach.call(map.querySelectorAll(':scope > a[data-r]'), function (a, i) { a.style.animationDelay = (120 + i * 90) + 'ms'; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sel >= 0) select(-1); });
 })();

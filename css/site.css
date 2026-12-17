@@ -340,4 +340,13 @@ footer.site-foot { border-top:1px solid #1d1a22; padding:56px 0 34px; color:var(
 .gmap-panel ul { list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:0; }
 .gmap-panel li { border:1px solid #3a3440; border-radius:999px; padding:4px 12px; font-size:14px; color:#eee; }
 .gmap-panel li.more { color:var(--dim); border-style:dashed; }
-@media (prefers-reduced-motion: reduce) { .gmap-chips span, .gmap-panel { animation:none; } }
+/* region labels rise in one after another (backwards fill, so hover scaling still works afterwards) */
+.gmap > a { animation:labIn .55s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes labIn { from { opacity:0; transform:translate(-50%,-20%) scale(.92); } }
+/* capitals: small labels beside the stars drawn into the map */
+.gmap-cap { position:absolute; transform:translate(10px,-50%); z-index:1; pointer-events:none; font-family:var(--display); font-weight:600; letter-spacing:.1em; text-transform:uppercase; font-size:clamp(8px,.95vw,12px); color:var(--gold2); text-shadow:0 1px 3px #000, 0 0 6px #000; white-space:nowrap; transition:opacity .25s; animation:capIn .6s .7s backwards; }
+.gmap-cap.story { color:#eef2ff; }
+.gmap.picked .gmap-cap { opacity:0; }
+@keyframes capIn { from { opacity:0; } }
+@media (max-width:640px) { .gmap-cap { display:none; } }
+@media (prefers-reduced-motion: reduce) { .gmap-chips span, .gmap-panel, .gmap > a, .gmap-cap { animation:none; } }

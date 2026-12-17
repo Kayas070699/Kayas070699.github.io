@@ -38,12 +38,22 @@ def smooth_labels(L, n, sigma):
     return out
 P = smooth_labels(P, len(prov), 16)
 
-small = np.asarray(Image.fromarray((P + 1).astype(np.uint8)).resize((1200, 540), Image.NEAREST))
+# provinces shown as one area on the site map (same list in galaxy_map.py)
+MERGE = {"prov_sardes": "prov_kambird"}   # both are Sardes holdings: one area, one label
+ids = [p["id"] for p in prov]
+for a, b in MERGE.items():
+    P[P == ids.index(a)] = ids.index(b)
+keep = [i for i, p in enumerate(prov) if p["id"] not in MERGE]
+remap = np.full(len(prov), -1, np.int32)
+remap[keep] = np.arange(len(keep))
+
+small = np.asarray(Image.fromarray((remap[P] + 1).astype(np.uint8)).resize((1200, 540), Image.NEAREST))
 rgb = np.zeros((540, 1200, 3), np.uint8); rgb[..., 0] = small
 Image.fromarray(rgb).save("img/dominion/worlds/idmap.png", optimize=True)
 
 out = []
-for i, p in enumerate(prov):
+for i in keep:
+    p = prov[i]
     dm = nd.distance_transform_edt(np.pad(P == i, 1))[1:-1, 1:-1]
     y, x = np.unravel_index(np.argmax(dm), dm.shape)
     owner = pol.get(p["owner"], {})
