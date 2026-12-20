@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNKHMKGT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which side of DOMINION are you on? | KTX Games</title>
+<meta name="description" content="A six-question quiz: are you Kayra, Kimeria, Vasilis, Kranaza or Hayberdia? Find your side in the galaxy of DOMINION: Galactic Realms.">
+<meta property="og:title" content="Which side of DOMINION are you on?">
+<meta property="og:description" content="A six-question quiz: are you Kayra, Kimeria, Vasilis, Kranaza or Hayberdia? Find your side in the galaxy of DOMINION: Galactic Realms.">
+<meta property="og:image" content="https://ktxgames.com/img/dominion_hero.jpg">
+<meta property="og:url" content="https://ktxgames.com/dominion/quiz/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ktxgames.com/dominion/quiz/">
+<link rel="icon" href="/img/dominion_d.png">
+<meta name="theme-color" content="#08080b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"Which side of DOMINION are you on?","url":"https://ktxgames.com/dominion/quiz/","about":{"@type":"CreativeWorkSeries","name":"DOMINION: Galactic Realms","url":"https://ktxgames.com/dominion/"},"publisher":{"@type":"Organization","name":"KTX Games"}}</script>
+<script src="/js/site.js" defer></script>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/ktx_logo.png" alt="" width="32" height="32">KTX GAMES</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="links">
+      <a href="/mythkeepers/">Mythkeepers</a>
+      <a href="/dark-crawler/">Dark Crawler</a>
+      <a href="/dominion/" aria-current="page">DOMINION</a>
+      <a href="/news/">News</a>
+      <a href="/press/">Press</a>
+      <span class="lang"><a href="/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/tr/" hreflang="tr" lang="tr">TR</a></span>
+    </div>
+  </div>
+</nav>
+
+<div class="banner kb" style="background-image:url(/img/dominion_hero.jpg)" role="img" aria-label="DOMINION: Galactic Realms"></div>
+<header class="wrap pagehead">
+  <span class="tag">Quiz</span>
+  <h1 style="margin-top:14px">Which side are you on?</h1>
+  <p class="intro">Six questions. Five powers. The galaxy of DOMINION is built on choices like these, and every throne believes it is the right one. Find yours.</p>
+</header>
+
+<section>
+  <div class="wrap narrow">
+    <style>
+      .qz{max-width:760px}.qz .step{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+      .qz h2{font-size:clamp(24px,4vw,34px);margin:0 0 22px}.qz .opts{display:grid;gap:12px}
+      .qz button.opt{font:inherit;text-align:left;color:#e8e2d8;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;transition:border-color .2s,transform .2s}
+      .qz button.opt:hover,.qz button.opt:focus-visible{border-color:rgba(212,166,74,.7);transform:translateY(-2px);outline:none}
+      .qz .bar{height:4px;background:var(--line);border-radius:4px;margin-bottom:26px;overflow:hidden}.qz .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+      .res{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:center}
+      .res img,.res canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+      @media(max-width:720px){.res{grid-template-columns:1fr}}
+    </style>
+    <div class="qz" id="qz"></div>
+    <noscript><p>This quiz needs JavaScript. You can still read the <a href="/dominion/worlds/">galaxy guide</a>.</p></noscript>
+  </div>
+</section>
+
+<script>
+(function(){
+var H={
+ kayra:{n:"Kayra",t:"The Empire",c:"#d4a64a",img:"/img/dominion/worlds/arm_kayra.webp",
+  d:"You believe the galaxy needs one hand on the wheel. Order, duty and a line of succession that does not bend. Kira's towers do not fall because the people inside them keep their word.",
+  w:"Your shadow: a throne that has never been asked to answer."},
+ kimeria:{n:"Kimeria",t:"The Seven Houses",c:"#b3392f",img:"/img/dominion/worlds/arm_misya.webp",
+  d:"You do not need a crown to rule. Land, patience and a long memory are enough. You answer to no emperor, and you are happy to let others fight while you grow.",
+  w:"Your shadow: six rivals who are all thinking the same thing."},
+ vasilis:{n:"Vasilis",t:"The Confederacy",c:"#3f7fbf",img:null,e:"ring",
+  d:"Five realms, no single throne. You trust agreements over armies and would rather argue at a table than win on a battlefield. Slow, stubborn, and very hard to conquer.",
+  w:"Your shadow: everyone has a vote, and nobody can agree."},
+ kranaza:{n:"Kranaza",t:"The Republic",c:"#a77ad8",img:"/img/dominion/worlds/arm_kranaza.webp",
+  d:"A senate, a bridge between two worlds, and ports that never close. You believe trade is the great peacemaker and that anyone can be persuaded, for the right price.",
+  w:"Your shadow: some things should not have a price."},
+ hayberdia:{n:"Hayberdia",t:"The Free Cities",c:"#d98a3d",img:null,e:"scatter",
+  d:"Many peoples, many cities, no common flag. You protect your own street, your own table and the stranger who knocks at night. Nobody commands you, and that is the point.",
+  w:"Your shadow: no one is coming to defend you."}};
+var Q=[
+ ["A rumour says a fleet has vanished near your border. What do you do?",
+  [["Send the army to the border today.","kayra"],["Quietly find out which house profits from it.","kimeria"],["Call your neighbours to a joint vote.","vasilis"],["Check who has been trading with whom.","kranaza"],["Send food and a few trusted friends to look.","hayberdia"]]],
+ ["What makes a leader strong?",
+  [["Tradition that never bends.","kayra"],["Patience, and more land than anyone else.","kimeria"],["Allies who cannot be bought.","vasilis"],["A full treasury and open ports.","kranaza"],["People who will hide you when you fall.","hayberdia"]]],
+ ["A stranger knocks at midnight and asks for shelter. You...",
+  [["Ask whose banner they serve.","kayra"],["Ask what they can offer your house.","kimeria"],["Let them in, then call a meeting about it.","vasilis"],["Let them in, and write down what they owe.","kranaza"],["Open the door before they finish asking.","hayberdia"]]],
+ ["Someone breaks an old law to save a child. What should happen?",
+  [["The law stands. Then show mercy.","kayra"],["Use it: they owe you now.","kimeria"],["Let a council decide.","vasilis"],["Pay the fine, and change the law.","kranaza"],["Nothing. They did what was right.","hayberdia"]]],
+ ["Which word would you put on your banner?",
+  [["Order","kayra"],["Blood","kimeria"],["Union","vasilis"],["Trade","kranaza"],["Freedom","hayberdia"]]],
+ ["What do you fear most?",
+  [["Chaos.","kayra"],["Being forgotten.","kimeria"],["Standing alone.","vasilis"],["Being poor and powerless.","kranaza"],["Being owned.","hayberdia"]]]];
+var el=document.getElementById("qz"),sc={},i=0,ids=Object.keys(H);
+function ask(){
+ var q=Q[i];
+ el.innerHTML='<div class="step">Question '+(i+1)+' of '+Q.length+'</div><div class="bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><h2></h2><div class="opts"></div>';
+ el.querySelector("h2").textContent=q[0];
+ var box=el.querySelector(".opts");
+ q[1].map(function(o){return o}).sort(function(){return Math.random()-.5}).forEach(function(o){
+  var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o[0];
+  b.onclick=function(){sc[o[1]]=(sc[o[1]]||0)+1;i++;i<Q.length?ask():show(win())};box.appendChild(b)});
+}
+function win(){var b=ids[0];ids.forEach(function(k){if((sc[k]||0)>(sc[b]||0))b=k});return b}
+function emblem(ctx,k,x,y,r){var h=H[k];ctx.strokeStyle=h.c;ctx.fillStyle=h.c;ctx.lineWidth=10;
+ if(h.e==="ring"){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();for(var a=0;a<5;a++){var t=a/5*6.2832-1.5708;ctx.beginPath();ctx.arc(x+Math.cos(t)*r,y+Math.sin(t)*r,22,0,7);ctx.fill()}}
+ else{[[0,-.7,24],[.8,-.1,18],[.3,.7,26],[-.7,.5,16],[-.6,-.4,20],[.05,0,14]].forEach(function(p){ctx.beginPath();ctx.arc(x+p[0]*r,y+p[1]*r,p[2],0,7);ctx.fill()});ctx.beginPath();ctx.arc(x,y,r*1.05,.4,5.6);ctx.stroke()}}
+function card(k,cb){var h=H[k],c=document.createElement("canvas");c.width=1080;c.height=1350;var g=c.getContext("2d");
+ var bg=g.createLinearGradient(0,0,0,1350);bg.addColorStop(0,"#15131c");bg.addColorStop(1,"#08080b");g.fillStyle=bg;g.fillRect(0,0,1080,1350);
+ g.strokeStyle=h.c;g.lineWidth=6;g.strokeRect(36,36,1008,1278);
+ g.textAlign="center";g.fillStyle="#9a9488";g.font="600 34px Oswald, sans-serif";g.fillText("D O M I N I O N",540,130);
+ g.fillStyle="#b9b2a6";g.font="500 36px Oswald, sans-serif";g.fillText("MY SIDE IN THE GALAXY",540,215);
+ function fin(){g.fillStyle="#f3eee6";g.font="700 150px Oswald, sans-serif";g.fillText(h.n.toUpperCase(),540,900);
+  g.fillStyle=h.c;g.font="500 44px Oswald, sans-serif";g.fillText(h.t.toUpperCase(),540,975);
+  g.fillStyle="#cfc9bf";g.font="500 38px sans-serif";g.fillText("Which side are you on?",540,1170);
+  g.fillStyle="#d4a64a";g.font="600 40px Oswald, sans-serif";g.fillText("ktxgames.com/dominion/quiz",540,1235);cb(c)}
+ if(h.img){var im=new Image();im.onload=function(){var s=520,w=im.width*Math.min(s/im.width,s/im.height),hh=im.height*Math.min(s/im.width,s/im.height);g.drawImage(im,540-w/2,560-hh/2,w,hh);fin()};im.onerror=function(){emblem(g,k,540,560,200);fin()};im.src=h.img}
+ else{emblem(g,k,540,560,200);fin()}}
+function show(k){var h=H[k];history.replaceState(null,"","?side="+k);
+ el.innerHTML='<div class="res"><div id="cv"></div><div><div class="step">Your side</div><h2 style="font-size:clamp(34px,6vw,56px);margin-bottom:6px;color:'+h.c+'"></h2><p class="lead" style="margin-top:0"></p><p></p><p><em></em></p><div class="btns" style="margin-top:22px"><a class="btn primary" id="dl" download="dominion-my-side.png">Save my card</a><button class="btn" id="sh" type="button">Share</button><a class="btn" href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener">Read the comic</a><button class="btn" id="rt" type="button">Retake</button></div></div></div>';
+ el.querySelector("h2").textContent=h.n;el.querySelector(".lead").textContent=h.t;el.querySelectorAll("p")[1].textContent=h.d;el.querySelector("em").textContent=h.w;
+ card(k,function(c){el.querySelector("#cv").appendChild(c);el.querySelector("#dl").href=c.toDataURL("image/png")});
+ el.querySelector("#rt").onclick=function(){sc={};i=0;history.replaceState(null,"",location.pathname);ask()};
+ el.querySelector("#sh").onclick=function(){var u="https://ktxgames.com/dominion/quiz/",t="I'm "+h.n+" in DOMINION. Which side are you on?";if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else{navigator.clipboard&&navigator.clipboard.writeText(t+" "+u);this.textContent="Link copied"}}}
+var p=new URLSearchParams(location.search).get("side");
+if(p&&H[p])show(p);else ask();
+})();
+</script>
+
+<footer class="site-foot">
+<svg class="sr" aria-hidden="true" focusable="false"><defs><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.6v16.8a1 1 0 0 0 1.5.9l14-8.4a1 1 0 0 0 0-1.8l-14-8.4A1 1 0 0 0 6 3.6z"/></symbol><symbol id="i-yt" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></symbol><symbol id="i-ig" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.3-4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol><symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></symbol><symbol id="i-wt" viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7.5L7 21v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 4.5v2h10v-2zm0 4v2h7v-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3zM5.6 7 12 11.2 18.4 7z"/></symbol></defs></svg>
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="/"><img src="/img/ktx_logo.png" alt="" width="32" height="32">KTX GAMES</a>
+      <p>An independent studio making free games for Android, and the DOMINION universe.</p>
+      <div class="icons"><a href="https://www.youtube.com/@ktxgamesstudio" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a><a href="https://www.instagram.com/ktxgamesofficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@dominion.galactic" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a><a href="https://www.webtoons.com/en/canvas/dominion-galactic-realms/list?title_no=1188174" target="_blank" rel="noopener" aria-label="WEBTOON"><svg aria-hidden="true"><use href="#i-wt"/></svg></a><a href="mailto:techzagros@gmail.com" aria-label="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></div></div>
+    <div><h4>Games</h4><a href="/mythkeepers/">Mythkeepers</a><a href="/mythkeepers/guide/">Mythkeepers guide</a><a href="/dark-crawler/">Dark Crawler</a><a href="/dominion/">DOMINION</a><a href="/subtracker/">SubTracker</a></div>
+    <div><h4>Studio</h4><a href="/news/">News</a><a href="/press/">Press kit</a><a href="mailto:techzagros@gmail.com">techzagros@gmail.com</a></div>
+    <div><h4>Legal</h4><a href="/privacy-policy-darkcrawler.html">Privacy (Dark Crawler)</a><a href="/delete-account.html">Delete account (SubTracker)</a></div>
+  </div>
+  <div class="wrap foot-bottom"><span>© 2026 KTX Games. All rights reserved.</span><span><a href="/" hreflang="en">English</a> · <a href="/tr/" hreflang="tr">Türkçe</a></span></div>
+</footer>
+
+</body>
+</html>
