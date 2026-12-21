@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;display=swap">
-<script src="/js/site.js" defer></script>
-<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js?v=7" defer></script>
+<link rel="stylesheet" href="/css/site.css?v=5">
 </head>
 <body>
 
@@ -186,7 +186,7 @@
         <div class="card">
           <h3>Web novel</h3>
           <p>The full story in prose, chapter by chapter.</p>
-          <a class="btn sm" href="https://www.webnovel.com/book/36613058000217105" target="_blank" rel="noopener">Read free</a>
+          <a class="btn sm" href="https://www.webnovel.com/book/36613058000217105/98298108110230532" target="_blank" rel="noopener">Read free</a>
         </div>
         <div class="card">
           <h3>Trailers</h3>
@@ -194,7 +194,7 @@
           <a class="btn sm" href="https://www.youtube.com/@dominiongalacticrealms" target="_blank" rel="noopener">Watch</a>
         </div>
       </div>
-      <div class="btns"><a class="btn primary" href="/dominion/worlds/">Explore the galaxy map</a><a class="btn" href="/dominion/">About DOMINION</a></div>
+      <div class="btns"><a class="btn primary" href="https://www.webnovel.com/book/36613058000217105/98298108110230532" target="_blank" rel="noopener">Read chapter 1 free</a><a class="btn" href="/dominion/worlds/">Explore the galaxy map</a><a class="btn" href="/dominion/">About DOMINION</a></div>
     </div>
     <div class="reel">
       <video data-auto muted loop playsinline preload="none" poster="/media/dominion_trailer.jpg" aria-label="DOMINION: Galactic Realms trailer clip"><source src="/media/dominion_trailer.mp4" type="video/mp4"></video>
@@ -224,6 +224,13 @@
     <div class="eyebrow">Join the journey</div>
     <h2>See it first</h2>
     <p class="lead">Trailers, devlogs and launch dates, straight from the studio.</p>
+    <form class="signup center" data-signup="home-en" data-ok="Thank you! We will write to you when there is news." data-err="That did not go through. Please check your connection and try again." hidden>
+      <label for="signup-email">Get an email when the DOMINION game launches</label>
+      <div class="row"><input id="signup-email" name="email" type="email" autocomplete="email" maxlength="200" required placeholder="you@example.com"><button class="btn primary" type="submit">Notify me</button></div>
+      <input class="sr" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note">Only DOMINION and KTX Games news. Your address is kept in Google Forms and never shared. To be removed, write to <a href="mailto:techzagros@gmail.com">techzagros@gmail.com</a>.</p>
+      <p class="msg" role="status"></p>
+    </form>
     <div class="socials">
       <a class="social" href="https://www.youtube.com/@ktxgamesstudio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube <small>KTX Games</small></a>
       <a class="social" href="https://www.instagram.com/ktxgamesofficial/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram <small>KTX Games</small></a>

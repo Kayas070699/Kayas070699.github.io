@@ -421,3 +421,36 @@
   [].forEach.call(map.querySelectorAll(':scope > a[data-r]'), function (a, i) { a.style.animationDelay = (120 + i * 90) + 'ms'; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sel >= 0) select(-1); });
 })();
+
+/* ---- email signup: posts to a Google Form. Forms stay hidden while SIGNUP.url is empty. ---- */
+(function () {
+  'use strict';
+  var SIGNUP = {
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSdjrTF-idPrz8Xwc4UTva12LLdX4weBZOTLUNMuFfexC7h9mQ/formResponse',
+    email: 'entry.1651941176',  // "Email" question
+    source: 'entry.728234341'  // "Source" question: which page the sign-up came from
+  };
+  if (!SIGNUP.url || !window.fetch) return;
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-signup]'), function (f) {
+    var msg = f.querySelector('.msg'), btn = f.querySelector('button');
+    f.hidden = false;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      if (f.elements.website.value) return; // filled in by bots only
+      var data = new URLSearchParams();
+      data.append(SIGNUP.email, f.elements.email.value.trim());
+      data.append(SIGNUP.source, f.getAttribute('data-signup'));
+      btn.disabled = true;
+      msg.textContent = '';
+      // Google sends no CORS headers, so only network failures can be detected here.
+      fetch(SIGNUP.url, { method: 'POST', mode: 'no-cors', body: data }).then(function () {
+        f.classList.add('done');
+        msg.textContent = f.getAttribute('data-ok');
+      }, function () {
+        btn.disabled = false;
+        msg.textContent = f.getAttribute('data-err');
+      });
+    });
+  });
+})();
